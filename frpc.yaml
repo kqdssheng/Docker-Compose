@@ -1,0 +1,9 @@
+name: frpc
+services:
+    frps:
+        network_mode: host
+        container_name: frpc
+        volumes:
+            - /etc/frp/frpc.toml:/etc/frp/frpc.toml
+        image: fatedier/frpc:v0.65.0
+        restart: always

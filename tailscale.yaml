@@ -1,0 +1,21 @@
+version: "3.7"
+services:
+  ts-tianyi:
+    image: tailscale/tailscale:latest
+    container_name: ts-tianyi0
+    hostname: tianyi
+    environment:
+      - TS_AUTHKEY=tskey-auth-kzNVpEYuw421CNTRL-J2vXmRYFqe9NRfruvNz4e9LTrtUkx1J3C
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+    volumes:
+      - ${PWD}/ts-authkey-test/state:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - net_admin
+    restart: unless-stopped
+    network_mode: host
+  nginx-authkey-test:
+    image: nginx
+    network_mode: host
